@@ -32,7 +32,7 @@ public:
                 cnt++;
             }
         }
-        path.pop_back();
+        //path.pop_back();
         return;
     }
     int pathSum(TreeNode* root, int targetSum) {

@@ -11,28 +11,26 @@
  */
 class Solution {
 public:
-    void pathsum(TreeNode* root,int targetSum,vector<vector<int>> &ans,vector<int>path)
+//OPTIMISED APPORACH SOLUTION
+    void pathsum(TreeNode* root,int targetSum,vector<vector<int>> &ans,vector<int> &path,int sum)
     {
         if(root==NULL)
         {
             return;
         }
         path.push_back(root->val);
+        sum=sum+root->val;
         if(root->left==NULL && root->right==NULL)
         {
-            int size=path.size(),sum=0;
-            for(int i=0;i<size;i++)
-            {
-                sum=sum+path[i];
-            }
             if(sum==targetSum)
             {
                 ans.push_back(path);
             }
+            path.pop_back();
             return;
         }
-        pathsum(root->left,targetSum,ans,path);
-        pathsum(root->right,targetSum,ans,path);
+        pathsum(root->left,targetSum,ans,path,sum);
+        pathsum(root->right,targetSum,ans,path,sum);
         path.pop_back();
         return;
     }
@@ -43,7 +41,8 @@ public:
             return ans;
         }
         vector<int>path;
-        pathsum(root,targetSum,ans,path);
+        int sum=0;
+        pathsum(root,targetSum,ans,path,sum);
         return ans;
     }
 };

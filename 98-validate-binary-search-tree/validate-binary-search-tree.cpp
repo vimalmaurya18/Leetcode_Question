@@ -11,22 +11,30 @@
  */
 class Solution {
 public:
-    bool valid(TreeNode* root,long long min,long long max)
+    bool solve(TreeNode* root,long long min,long long max)
     {
         if(root==NULL)
         {
             return true;
         }
-       if(root->val <=min || root->val >= max)
-       {
-        return false;
-       }
-       bool l=valid(root->left,min,root->val);
-       bool r=valid(root->right,root->val,max);
+        if(root->val>min && root->val <max)
+        {
+            bool left=solve(root->left,min,root->val);
+            bool right=solve(root->right,root->val,max);
 
-       return l&&r;
+            return left && right;
+        }
+        else
+        {
+            return false;
+        }
     }
     bool isValidBST(TreeNode* root) {
-        return valid(root,LLONG_MIN,LLONG_MAX);
+        if(root==NULL)
+        {
+            return true;
+        }
+        long long min=LLONG_MIN,max=LLONG_MAX;
+        return solve(root,min,max);
     }
 };
